@@ -36,6 +36,7 @@
         android:title="@string/choose_theme_setting" />
 
     <EditTextPreference
+        android:defaultValue="https://timetable.pallada.sibsau.ru/timetable/"
         android:icon="@drawable/ic_open_in_browser_white_24dp"
         android:key="schoolwebsite"
         android:selectAllOnFocus="true"

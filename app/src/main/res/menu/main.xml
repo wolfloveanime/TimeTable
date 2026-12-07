@@ -35,4 +35,9 @@
         android:orderInCategory="100"
         android:title="@string/about_libs_title"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/action_sibsu_import"
+        android:orderInCategory="50"
+        android:title="@string/sibsu_import_title"
+        app:showAsAction="never" />
 </menu>

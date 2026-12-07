@@ -22,8 +22,8 @@
     <string name="time_error">Поле \"Время\" не может быть пустым!</string>
     <string name="delete">Удалить</string>
     <string name="edit">Изменить</string>
-    <string name="school_website">Сайт школы</string>
-    <string name="please_set_school_website_url">Пожалуйста, укажите в настройках URL сайта вашего учебного заведения.</string>
+    <string name="school_website">Сайт расписания</string>
+    <string name="please_set_school_website_url">Используется сайт расписания СибГУ.</string>
 
     <string name="add_subject">Добавить предмет</string>
     <string name="edit_subject">Редактировать предмет</string>
@@ -81,8 +81,8 @@
 
     <!-- Settings Activity strings -->
     <string name="enable_seven_days_setting">Разрешить полную (семидневную) неделю</string>
-    <string name="change_school_website_setting">Изменить сайт учебного заведения</string>
-    <string name="change_school_website_setting_summary">Замените URL на адрес сайта вашего учебного заведения</string>
+    <string name="change_school_website_setting">Сайт расписания</string>
+    <string name="change_school_website_setting_summary">Адрес сайта расписания; по умолчанию используется СибГУ</string>
 
     <string name="start_week_on_sunday">Начало недели с воскресенья</string>
     <string name="start_week_on_sunday_summary">Считать выходными пятницу и субботу и осуществлять переход четная/нечетная неделя по воскресеньям.</string>
@@ -254,4 +254,21 @@
     <string name="preferred_profile_explanation">Пометить профиль звездочкой.
         \nЭтот профиль будет показан автоматически при запуске приложения.
         \nКроме того, в соответствии с данными профиля отображаются уведомления о начале каждого урока и включается режим \"Не беспокоить.\"</string>
+
+
+    <!-- Импорт расписания СибГУ -->
+    <string name="sibsu_import_title">Расписание СибГУ</string>
+    <string name="sibsu_source_description">Импортировать обычное, подгрупповое, двухнедельное и сессионное расписание с timetable.pallada.sibsau.ru/timetable/</string>
+    <string name="sibsu_search_hint">Название группы или преподавателя</string>
+    <string name="sibsu_search">Найти</string>
+    <string name="sibsu_searching">Поиск в расписании СибГУ…</string>
+    <string name="sibsu_replace_notice">Выбор расписания заменит обычные, подгрупповые, двухнедельные и сессионные таблицы; задания, заметки и преподаватели не изменятся.</string>
+    <string name="sibsu_no_groups">Подходящие группы или преподаватели не найдены.</string>
+    <string name="sibsu_choose_group">Найдено: %1$d; выберите группу или преподавателя.</string>
+    <string name="sibsu_replace_schedule_confirm">Заменить текущее расписание расписанием выбранной группы или преподавателя? Обычные, подгрупповые, двухнедельные и сессионные расписания будут заменены; задания, заметки и преподаватели не изменятся.</string>
+    <string name="sibsu_importing">Загрузка расписания %1$s…</string>
+    <string name="sibsu_imported">Расписание %1$s загружено: %2$d записей в обычном, подгрупповом, двухнедельном и сессионном расписаниях.</string>
+    <string name="sibsu_imported_short">Расписание загружено</string>
+    <string name="sibsu_import_failed">Не удалось загрузить расписание</string>
+    <string name="sibsu_error">Ошибка: %1$s</string>
 </resources>

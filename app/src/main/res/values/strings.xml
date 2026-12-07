@@ -21,8 +21,8 @@
     <string name="time_error">Time field cannot be empty!</string>
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
-    <string name="school_website">School website</string>
-    <string name="please_set_school_website_url">Please set the URL of your school website in settings.</string>
+    <string name="school_website">Schedule website</string>
+    <string name="please_set_school_website_url">Using the SibSU schedule website.</string>
 
     <string name="add_subject">Add subject</string>
     <string name="edit_subject">Edit subject</string>
@@ -80,8 +80,8 @@
 
     <!-- Settings Activity strings -->
     <string name="enable_seven_days_setting">Enable 7 days of the Week</string>
-    <string name="change_school_website_setting">Change school website</string>
-    <string name="change_school_website_setting_summary">Change the URL of your school website</string>
+    <string name="change_school_website_setting">Schedule website</string>
+    <string name="change_school_website_setting_summary">Schedule website URL; SibSU timetable is used by default</string>
 
     <string name="start_week_on_sunday">Start week on Sunday</string>
     <string name="start_week_on_sunday_summary">Change Even/Odd weeks on Sunday and use Friday and Saturday as weekend.</string>
@@ -253,5 +253,21 @@
         \nThis profile is automatically displayed when the app is started.
         \nIn addition, based on this profile data, notifications are sent at the beginning of the lessons and the smartphone is set to \"Do Not Disturb\" mode.</string>
 
-    <string name="buy_me_a_coffee">Buy me a coffee</string>
+
+
+    <!-- SibSU schedule import -->
+    <string name="sibsu_import_title">SibSU timetable</string>
+    <string name="sibsu_source_description">Import regular, subgroup, two-week and session schedules from timetable.pallada.sibsau.ru/timetable/</string>
+    <string name="sibsu_search_hint">Group or teacher name</string>
+    <string name="sibsu_search">Find</string>
+    <string name="sibsu_searching">Searching SibSU…</string>
+    <string name="sibsu_replace_notice">Selecting a schedule replaces regular, subgroup, two-week and session tables; homework, notes and teachers are not changed.</string>
+    <string name="sibsu_no_groups">No matching groups or teachers found.</string>
+    <string name="sibsu_choose_group">%1$d results; choose a group or teacher.</string>
+    <string name="sibsu_replace_schedule_confirm">Replace the current schedule with schedule for the selected group? Homework, notes, teachers and exams will not be changed.</string>
+    <string name="sibsu_importing">Downloading schedule for %1$s…</string>
+    <string name="sibsu_imported">Schedule for %1$s imported: %2$d entries in regular, subgroup, two-week and session schedules.</string>
+    <string name="sibsu_imported_short">Schedule imported</string>
+    <string name="sibsu_import_failed">Schedule import failed</string>
+    <string name="sibsu_error">Error: %1$s</string>
 </resources>

@@ -298,6 +298,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             restore();
         } else if (item.getItemId() == R.id.action_remove_all) {
             deleteAll();
+        } else if (item.getItemId() == R.id.action_sibsu_import) {
+            Intent sibsuIntent = new Intent(MainActivity.this, SibsuGroupActivity.class);
+            startActivity(sibsuIntent);
         } else if (item.getItemId() == R.id.action_about_libs) {
             new LibsBuilder()
                     .withActivityTitle(getString(R.string.about_libs_title))
@@ -332,24 +335,18 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             startActivity(settings);
             finish();
         } else if (itemId == R.id.schoolwebsitemenu) {
-            String schoolWebsite = PreferenceManager.getDefaultSharedPreferences(this).getString(SettingsActivity.KEY_SCHOOL_WEBSITE_SETTING, null);
-            if (!TextUtils.isEmpty(schoolWebsite)) {
-                openUrlInChromeCustomTab(schoolWebsite);
-            } else {
-                ChocoBar.builder().setActivity(this)
-                        .setText(getString(R.string.please_set_school_website_url))
-                        .setDuration(ChocoBar.LENGTH_LONG)
-                        .red()
-                        .show();
+            String schoolWebsite = PreferenceManager.getDefaultSharedPreferences(this)
+                    .getString(SettingsActivity.KEY_SCHOOL_WEBSITE_SETTING, com.ulan.timetable.utils.SibsuTimetableClient.TIMETABLE_URL);
+            if (TextUtils.isEmpty(schoolWebsite)) {
+                schoolWebsite = com.ulan.timetable.utils.SibsuTimetableClient.TIMETABLE_URL;
             }
+            openUrlInChromeCustomTab(schoolWebsite.trim());
         } else if (itemId == R.id.teachers) {
             Intent teacher = new Intent(MainActivity.this, TeachersActivity.class);
             startActivity(teacher);
         } else if (itemId == R.id.summary) {
             Intent teacher = new Intent(MainActivity.this, SummaryActivity.class);
             startActivity(teacher);
-        } else if (itemId == R.id.buymeacoffee) {
-            openUrlInChromeCustomTab("https://www.buymeacoffee.com/asdoi");
         }
         DrawerLayout drawer = findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);

@@ -18,6 +18,7 @@ import com.ulan.timetable.profiles.ProfileManagement;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 
 /**
  * Created by Ulan on 07.09.2018.
@@ -204,6 +205,45 @@ public class DbHelper extends SQLiteOpenHelper {
         insertWeek(week, getTimetableTable(), this.getWritableDatabase());
     }
 
+    /** Replace the regular two-week schedule, leaving session and other tables untouched. */
+    public void replaceSchedule(@NonNull List<Week> firstWeek, @NonNull List<Week> secondWeek) {
+        replaceScheduleInternal(firstWeek, secondWeek, null);
+    }
+
+    /**
+     * Replace regular schedule and session schedule. Homeworks, notes, teachers and other
+     * tables are deliberately left untouched. All changes are committed in one transaction.
+     */
+    public void replaceSchedule(@NonNull List<Week> firstWeek, @NonNull List<Week> secondWeek, @NonNull List<Exam> session) {
+        replaceScheduleInternal(firstWeek, secondWeek, session);
+    }
+
+    private void replaceScheduleInternal(@NonNull List<Week> firstWeek, @NonNull List<Week> secondWeek, List<Exam> session) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete(TIMETABLE, null, null);
+            db.delete(TIMETABLE_ODD, null, null);
+
+            for (Week week : firstWeek) {
+                insertWeek(week, TIMETABLE, db);
+            }
+            for (Week week : secondWeek) {
+                insertWeek(week, TIMETABLE_ODD, db);
+            }
+
+            if (session != null) {
+                db.delete(EXAMS, null, null);
+                for (Exam exam : session) {
+                    insertExam(exam, db);
+                }
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     private void insertWeek(@NonNull Week week, String tableName, SQLiteDatabase db) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(WEEK_SUBJECT, week.getSubject());
@@ -213,9 +253,9 @@ public class DbHelper extends SQLiteOpenHelper {
         contentValues.put(WEEK_FROM_TIME, week.getFromTime());
         contentValues.put(WEEK_TO_TIME, week.getToTime());
         contentValues.put(WEEK_COLOR, week.getColor());
-        db.insert(tableName, null, contentValues);
-        db.update(tableName, contentValues, WEEK_FRAGMENT, null);
-//        db.close();
+        if (db.insert(tableName, null, contentValues) == -1L) {
+            throw new android.database.SQLException("Could not insert schedule row into " + tableName);
+        }
     }
 
     public void deleteWeekById(@NonNull Week week) {
@@ -426,6 +466,11 @@ public class DbHelper extends SQLiteOpenHelper {
      **/
     public void insertExam(@NonNull Exam exam) {
         SQLiteDatabase db = this.getWritableDatabase();
+        insertExam(exam, db);
+        db.close();
+    }
+
+    private void insertExam(@NonNull Exam exam, SQLiteDatabase db) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(EXAMS_SUBJECT, exam.getSubject());
         contentValues.put(EXAMS_TEACHER, exam.getTeacher());
@@ -433,8 +478,9 @@ public class DbHelper extends SQLiteOpenHelper {
         contentValues.put(EXAMS_DATE, exam.getDate());
         contentValues.put(EXAMS_TIME, exam.getTime());
         contentValues.put(EXAMS_COLOR, exam.getColor());
-        db.insert(EXAMS, null, contentValues);
-        db.close();
+        if (db.insert(EXAMS, null, contentValues) == -1L) {
+            throw new android.database.SQLException("Could not insert session schedule row");
+        }
     }
 
     public void updateExam(@NonNull Exam exam) {
