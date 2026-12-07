@@ -11,7 +11,7 @@
 - Задания (`homeworks`), экзамены (`exams`), преподаватели (`teachers`), заметки (`notes`); профили с отдельными базами данных.
 - Настройки расписания, вида, языка, уведомлений; постоянные и дневные уведомления; режим «Не беспокоить»; сводки и учебная статистика.
 - Виджеты; ярлыки; экспорт/импорт резервных копий; удаление данных; тёмная/светлая темы и цвета.
-- Резервный коммит `TimeTable.a.0.1.0`; владелец удалённого репозитория заменён на `wolfloveanime` (`origin` → `https://gitlab.com/wolfloveanime/TimeTable.git`).
+- Резервный коммит `TimeTable.a.0.1.0`; владелец удалённого репозитория заменён на `wolfloveanime` (`origin` → `https://github.com/wolfloveanime/TimeTable.git`).
 
 ---
 
@@ -134,3 +134,4 @@
 - Проверка `TimeTable.a.0.1.2`: `testDebugUnitTest assembleDebug` — **BUILD SUCCESSFUL**, 5 тестов без ошибок.
 - Debug APK `TimeTable.a.0.1.2`: `app/build/outputs/apk/debug/app-debug.apk`; локальная копия `/tmp/opencode/TimeTable.a.0.1.2-debug.apk`.
 - Установка `TimeTable.a.0.1.2` на Realme 8 повторно не выполнена: `adb install -r` возвращает `no devices/emulators found`.
+- **Отправка в репозиторий:** remote `origin` — `https://github.com/wolfloveanime/TimeTable.git`; fork `wolfloveanime/TimeTable`. Ветка `TimeTable.a.0.1.2`, теги `TimeTable.a.0.1.0`, `TimeTable.a.0.1.1`, `TimeTable.a.0.1.2`, предыдущие commits отправлены `git push`.
