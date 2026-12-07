@@ -131,3 +131,6 @@
 
 - Отправная точка — `TimeTable.a.0.1.1`; функциональные изменения `TimeTable.a.0.1.2` ещё не вносились.
 - Журнал переведён к текущей ветке; версия приложения в `app/build.gradle` не менялась.
+- Проверка `TimeTable.a.0.1.2`: `testDebugUnitTest assembleDebug` — **BUILD SUCCESSFUL**, 5 тестов без ошибок.
+- Debug APK `TimeTable.a.0.1.2`: `app/build/outputs/apk/debug/app-debug.apk`; локальная копия `/tmp/opencode/TimeTable.a.0.1.2-debug.apk`.
+- Установка `TimeTable.a.0.1.2` на Realme 8 повторно не выполнена: `adb install -r` возвращает `no devices/emulators found`.
