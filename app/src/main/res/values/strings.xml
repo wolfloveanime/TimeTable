@@ -261,13 +261,16 @@
     <string name="sibsu_search_hint">Group or teacher name</string>
     <string name="sibsu_search">Find</string>
     <string name="sibsu_searching">Searching SibSU…</string>
-    <string name="sibsu_replace_notice">Selecting a schedule replaces regular, subgroup, two-week and session tables; homework, notes and teachers are not changed.</string>
+    <string name="sibsu_replace_notice">Selecting a schedule replaces regular, subgroup, two-week and session tables; session schedule replaces `exams`; homework and notes are not changed; teacher names are added without overwriting existing records.</string>
     <string name="sibsu_no_groups">No matching groups or teachers found.</string>
     <string name="sibsu_choose_group">%1$d results; choose a group or teacher.</string>
-    <string name="sibsu_replace_schedule_confirm">Replace the current schedule with schedule for the selected group? Homework, notes, teachers and exams will not be changed.</string>
+    <string name="sibsu_replace_schedule_confirm">Replace the current schedule with schedule for the selected group or teacher? Regular, subgroup, two-week and session schedules will be replaced; session entries in `exams` will be replaced; homework and notes will not be changed; teacher names will be added without overwriting existing records.</string>
     <string name="sibsu_importing">Downloading schedule for %1$s…</string>
     <string name="sibsu_imported">Schedule for %1$s imported: %2$d entries in regular, subgroup, two-week and session schedules.</string>
     <string name="sibsu_imported_short">Schedule imported</string>
     <string name="sibsu_import_failed">Schedule import failed</string>
     <string name="sibsu_error">Error: %1$s</string>
+    <string name="sibsu_choose_subgroup">Choose subgroup</string>
+    <string name="sibsu_all_subgroups">All subgroups</string>
+    <string name="switch_week">Switch week</string>
 </resources>

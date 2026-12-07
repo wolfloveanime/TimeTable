@@ -97,7 +97,10 @@ public final class SibsuTimetableClient {
         String scheduleUrl = resolveScheduleUrl(group);
         String html = httpGet(scheduleUrl);
         try {
-            return SibsuTimetableParser.parse(html);
+            SibsuSchedule schedule = SibsuTimetableParser.parse(html);
+            boolean teacherSchedule = scheduleUrl.contains("/timetable/professor/");
+            return new SibsuSchedule(schedule.getFirstWeek(), schedule.getSecondWeek(),
+                    schedule.getSession(), teacherSchedule);
         } catch (RuntimeException e) {
             throw new IOException("Could not parse SibSU schedule for " + group.getName(), e);
         }

@@ -6,6 +6,10 @@
         android:id="@+id/menu_top"
         android:checkableBehavior="none">
         <item
+            android:id="@+id/action_switch_week"
+            android:icon="@drawable/ic_assignment_black_24dp"
+            android:title="@string/switch_week" />
+        <item
             android:id="@+id/schoolwebsitemenu"
             android:icon="@drawable/ic_open_in_browser_white_24dp"
             android:title="@string/school_website" />

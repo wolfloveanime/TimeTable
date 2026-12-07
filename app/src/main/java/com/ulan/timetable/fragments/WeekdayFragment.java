@@ -82,9 +82,23 @@ public class WeekdayFragment extends Fragment {
     private void setupAdapter(@NonNull View view) {
         db = new DbHelper(getActivity());
         listView = view.findViewById(R.id.daylist);
-        ArrayList<Week> weeks = db.getWeek(key);
+
+        Boolean evenWeek = null;
+        if (getActivity() instanceof com.ulan.timetable.activities.MainActivity) {
+            evenWeek = ((com.ulan.timetable.activities.MainActivity) getActivity()).getScheduleWeekOverride();
+        }
+        ArrayList<Week> weeks = evenWeek == null
+                ? db.getWeek(key)
+                : db.getWeekForEvenWeek(key, evenWeek);
         adapter = new WeekAdapter(db, (AppCompatActivity) requireActivity(), listView, 0, weeks);
         listView.setAdapter(adapter);
+    }
+
+    public void reloadSchedule() {
+        if (view != null) {
+            setupAdapter(view);
+            setupListViewMultiSelect();
+        }
     }
 
     private void setupListViewMultiSelect() {

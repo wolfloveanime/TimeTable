@@ -85,6 +85,24 @@ public class SibsuTimetableParserTest {
         assertHasTeacherContaining(regular, "БСУ24-01");
     }
 
+
+    @Test
+    public void filtersScheduleBySelectedSubgroupWithoutDroppingCommonLessons() throws Exception {
+        SibsuSchedule schedule = SibsuTimetableParser.parse(readResource("sibsu_group_14313.html"));
+        List<String> subgroups = schedule.getSubgroups();
+        assertTrue(subgroups.contains("1 подгруппа"));
+        assertTrue(subgroups.contains("2 подгруппа"));
+        assertTrue(subgroups.contains("* подгруппа"));
+
+        SibsuSchedule firstSubgroup = schedule.filterSubgroup("1 подгруппа");
+        assertTrue(firstSubgroup.getTotalEntryCount() > 0);
+        assertTrue(firstSubgroup.getTotalEntryCount() < schedule.getTotalEntryCount());
+        List<String> remainingSubgroups = firstSubgroup.getSubgroups();
+        assertTrue(remainingSubgroups.contains("1 подгруппа"));
+        assertFalse(remainingSubgroups.contains("2 подгруппа"));
+        assertFalse(remainingSubgroups.contains("* подгруппа"));
+    }
+
     private static void assertHasSubjectContaining(List<Week> weeks, String value) {
         for (Week week : weeks) {
             if (week.getSubject().contains(value)) {

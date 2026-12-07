@@ -262,13 +262,16 @@
     <string name="sibsu_search_hint">Название группы или преподавателя</string>
     <string name="sibsu_search">Найти</string>
     <string name="sibsu_searching">Поиск в расписании СибГУ…</string>
-    <string name="sibsu_replace_notice">Выбор расписания заменит обычные, подгрупповые, двухнедельные и сессионные таблицы; задания, заметки и преподаватели не изменятся.</string>
+    <string name="sibsu_replace_notice">Выбор расписания заменит обычные, подгрупповые, двухнедельные и сессионные таблицы; `exams` получит сессионное расписание; задания и заметки не изменятся; имена преподавателей добавляются без перезаписи.</string>
     <string name="sibsu_no_groups">Подходящие группы или преподаватели не найдены.</string>
     <string name="sibsu_choose_group">Найдено: %1$d; выберите группу или преподавателя.</string>
-    <string name="sibsu_replace_schedule_confirm">Заменить текущее расписание расписанием выбранной группы или преподавателя? Обычные, подгрупповые, двухнедельные и сессионные расписания будут заменены; задания, заметки и преподаватели не изменятся.</string>
+    <string name="sibsu_replace_schedule_confirm">Заменить текущее расписание расписанием выбранной группы или преподавателя? Обычные, подгрупповые, двухнедельные и сессионные расписания будут заменены; записи `exams` сессии будут заменены; задания и заметки не изменятся; имена преподавателей добавляются без перезаписи.</string>
     <string name="sibsu_importing">Загрузка расписания %1$s…</string>
     <string name="sibsu_imported">Расписание %1$s загружено: %2$d записей в обычном, подгрупповом, двухнедельном и сессионном расписаниях.</string>
     <string name="sibsu_imported_short">Расписание загружено</string>
     <string name="sibsu_import_failed">Не удалось загрузить расписание</string>
     <string name="sibsu_error">Ошибка: %1$s</string>
+    <string name="sibsu_choose_subgroup">Выбор подгруппы</string>
+    <string name="sibsu_all_subgroups">Все подгруппы</string>
+    <string name="switch_week">Другая неделя</string>
 </resources>

@@ -281,6 +281,12 @@ public class DbHelper extends SQLiteOpenHelper {
         return getWeek(fragment, Calendar.getInstance());
     }
 
+
+    /** Read one explicitly selected weekly table without changing schedule or notification state. */
+    public ArrayList<Week> getWeekForEvenWeek(String fragment, boolean evenWeek) {
+        return getWeek(fragment, evenWeek ? TIMETABLE : TIMETABLE_ODD);
+    }
+
     public ArrayList<Week> getWeek(String fragment, Calendar now) {
         return getWeek(fragment, getTimetableTable(now));
     }
@@ -420,6 +426,64 @@ public class DbHelper extends SQLiteOpenHelper {
         contentValues.put(TEACHERS_COLOR, teacher.getColor());
         db.insert(TEACHERS, null, contentValues);
         db.close();
+    }
+
+
+    /**
+     * Add teacher names without creating duplicates. Source schedules do not expose
+     * contact details, so post, phone and e-mail are left empty. Existing records,
+     * including their contact details, are never overwritten.
+     */
+    public int insertTeachersIfAbsent(@NonNull List<String> names) {
+        if (names.isEmpty()) {
+            return 0;
+        }
+
+        SQLiteDatabase db = this.getWritableDatabase();
+        List<String> existingNames = new ArrayList<>();
+        Cursor cursor = db.rawQuery("SELECT " + TEACHERS_NAME + " FROM " + TEACHERS, null);
+        try {
+            while (cursor.moveToNext()) {
+                String name = cursor.getString(0);
+                if (name != null) {
+                    existingNames.add(name.trim());
+                }
+            }
+        } finally {
+            cursor.close();
+        }
+
+        int inserted = 0;
+        for (String rawName : names) {
+            if (rawName == null) {
+                continue;
+            }
+            String name = rawName.trim();
+            if (name.isEmpty() || containsIgnoreCase(existingNames, name)) {
+                continue;
+            }
+
+            ContentValues contentValues = new ContentValues();
+            contentValues.put(TEACHERS_NAME, name);
+            contentValues.put(TEACHERS_POST, "");
+            contentValues.put(TEACHERS_PHONE_NUMBER, "");
+            contentValues.put(TEACHERS_EMAIL, "");
+            contentValues.put(TEACHERS_COLOR, 0xFF2196F3);
+            if (db.insert(TEACHERS, null, contentValues) != -1L) {
+                existingNames.add(name);
+                inserted++;
+            }
+        }
+        return inserted;
+    }
+
+    private static boolean containsIgnoreCase(@NonNull List<String> values, @NonNull String value) {
+        for (String existing : values) {
+            if (existing.equalsIgnoreCase(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void updateTeacher(@NonNull Teacher teacher) {

@@ -128,24 +128,79 @@ public class SibsuGroupActivity extends AppCompatActivity {
         setBusy(true, getString(R.string.sibsu_importing, group.getName()));
 
         executor.execute(() -> {
+            SibsuSchedule schedule = null;
             String error = null;
-            int lessonCount = 0;
             try {
                 SibsuTimetableClient client = new SibsuTimetableClient();
-                SibsuSchedule schedule = client.fetchSchedule(group);
-                lessonCount = schedule.getTotalEntryCount();
-                if (lessonCount == 0) {
+                schedule = client.fetchSchedule(group);
+                if (schedule.getTotalEntryCount() == 0) {
                     throw new IllegalStateException("No schedule entries found for " + group.getName());
                 }
-
-                // No schedule rows are written until the complete remote schedule has been parsed.
-                DbHelper dbHelper = new DbHelper(getApplicationContext());
-                dbHelper.replaceSchedule(schedule.getFirstWeek(), schedule.getSecondWeek(), schedule.getSession());
             } catch (Exception e) {
                 error = errorMessage(e);
             }
 
-            final int importedLessons = lessonCount;
+            final SibsuSchedule loadedSchedule = schedule;
+            final String failure = error;
+            runOnUiThread(() -> {
+                if (destroyed || request != requestSerial.get()) {
+                    return;
+                }
+                setBusy(false, "");
+                if (failure != null || loadedSchedule == null) {
+                    showImportError(failure == null ? "No schedule loaded" : failure);
+                    return;
+                }
+
+                List<String> subgroups = loadedSchedule.getSubgroups();
+                if (subgroups.isEmpty()) {
+                    saveSchedule(group, loadedSchedule, "");
+                    return;
+                }
+
+                List<String> choices = new ArrayList<>();
+                choices.add(getString(R.string.sibsu_all_subgroups));
+                choices.addAll(subgroups);
+                new MaterialDialog.Builder(this)
+                        .title(R.string.sibsu_choose_subgroup)
+                        .items(choices)
+                        .itemsCallback((dialog, itemView, which, text) -> {
+                            String selectedSubgroup = which == 0 ? "" : choices.get(which);
+                            saveSchedule(group, loadedSchedule, selectedSubgroup);
+                        })
+                        .show();
+            });
+        });
+    }
+
+    private void saveSchedule(@NonNull SibsuGroup group, @NonNull SibsuSchedule loadedSchedule,
+                              @NonNull String selectedSubgroup) {
+        SibsuSchedule schedule = loadedSchedule.filterSubgroup(selectedSubgroup);
+        if (schedule.getTotalEntryCount() == 0) {
+            showImportError("No schedule entries found for selected subgroup");
+            return;
+        }
+
+        final int request = requestSerial.incrementAndGet();
+        setBusy(true, getString(R.string.sibsu_importing, group.getName()));
+
+        List<String> teacherNames = schedule.isTeacherSchedule()
+                ? singleTeacher(group.getName())
+                : extractTeacherNames(schedule);
+        final List<String> teachersToAdd = teacherNames;
+
+        executor.execute(() -> {
+            String error = null;
+            try {
+                // No schedule rows are written until the complete remote schedule has been parsed.
+                DbHelper dbHelper = new DbHelper(getApplicationContext());
+                dbHelper.replaceSchedule(schedule.getFirstWeek(), schedule.getSecondWeek(), schedule.getSession());
+                dbHelper.insertTeachersIfAbsent(teachersToAdd);
+            } catch (Exception e) {
+                error = errorMessage(e);
+            }
+
+            final int importedLessons = schedule.getTotalEntryCount();
             final String failure = error;
             runOnUiThread(() -> {
                 if (destroyed || request != requestSerial.get()) {
@@ -153,8 +208,7 @@ public class SibsuGroupActivity extends AppCompatActivity {
                 }
                 setBusy(false, "");
                 if (failure != null) {
-                    setStatus(getString(R.string.sibsu_error, failure));
-                    Toast.makeText(this, R.string.sibsu_import_failed, Toast.LENGTH_LONG).show();
+                    showImportError(failure);
                     return;
                 }
 
@@ -164,6 +218,56 @@ public class SibsuGroupActivity extends AppCompatActivity {
                 restartMainActivity();
             });
         });
+    }
+
+    private void showImportError(@NonNull String error) {
+        setBusy(false, "");
+        setStatus(getString(R.string.sibsu_error, error));
+        Toast.makeText(this, R.string.sibsu_import_failed, Toast.LENGTH_LONG).show();
+    }
+
+    @NonNull
+    private static List<String> singleTeacher(@NonNull String name) {
+        List<String> result = new ArrayList<>();
+        addTeacherNames(result, name);
+        return result;
+    }
+
+    @NonNull
+    private static List<String> extractTeacherNames(@NonNull SibsuSchedule schedule) {
+        List<String> result = new ArrayList<>();
+        for (com.ulan.timetable.model.Week week : schedule.getFirstWeek()) {
+            addTeacherNames(result, week.getTeacher());
+        }
+        for (com.ulan.timetable.model.Week week : schedule.getSecondWeek()) {
+            addTeacherNames(result, week.getTeacher());
+        }
+        for (com.ulan.timetable.model.Exam exam : schedule.getSession()) {
+            addTeacherNames(result, exam.getTeacher());
+        }
+        return result;
+    }
+
+    private static void addTeacherNames(@NonNull List<String> result, String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return;
+        }
+        for (String candidate : value.split(",")) {
+            String name = candidate.trim();
+            if (name.isEmpty() || containsIgnoreCase(result, name)) {
+                continue;
+            }
+            result.add(name);
+        }
+    }
+
+    private static boolean containsIgnoreCase(@NonNull List<String> values, @NonNull String value) {
+        for (String existing : values) {
+            if (existing.equalsIgnoreCase(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void restartMainActivity() {

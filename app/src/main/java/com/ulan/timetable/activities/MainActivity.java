@@ -19,6 +19,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -64,6 +65,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     private FragmentsTabAdapter adapter;
     private ViewPager viewPager;
+    @Nullable
+    private Boolean scheduleWeekOverride;
 
     private static final int showNextDayAfterSpecificHour = 20;
 
@@ -175,14 +178,39 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     private void setupWeeksTV() {
         TextView weekView = findViewById(R.id.main_week_tV);
-        if (PreferenceUtil.isTwoWeeksEnabled(this)) {
-            weekView.setVisibility(View.VISIBLE);
-            if (PreferenceUtil.isEvenWeek(this, Calendar.getInstance()))
-                weekView.setText(R.string.even_week);
-            else
-                weekView.setText(R.string.odd_week);
-        } else
-            weekView.setVisibility(View.GONE);
+        weekView.setVisibility(View.VISIBLE);
+        if (isScheduleWeekEven())
+            weekView.setText(R.string.even_week);
+        else
+            weekView.setText(R.string.odd_week);
+    }
+
+    private boolean isScheduleWeekEven() {
+        return scheduleWeekOverride == null
+                ? PreferenceUtil.isEvenWeek(this, Calendar.getInstance())
+                : scheduleWeekOverride;
+    }
+
+    @Nullable
+    public Boolean getScheduleWeekOverride() {
+        return scheduleWeekOverride;
+    }
+
+    private void switchScheduleWeek() {
+        scheduleWeekOverride = !isScheduleWeekEven();
+        reloadSchedules();
+        setupWeeksTV();
+    }
+
+    private void reloadSchedules() {
+        if (adapter == null) {
+            return;
+        }
+        for (androidx.fragment.app.Fragment fragment : adapter.getFragmentList()) {
+            if (fragment instanceof WeekdayFragment) {
+                ((WeekdayFragment) fragment).reloadSchedule();
+            }
+        }
     }
 
     private void setupFragments() {
@@ -334,6 +362,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             Intent settings = new Intent(MainActivity.this, SettingsActivity.class);
             startActivity(settings);
             finish();
+        } else if (itemId == R.id.action_switch_week) {
+            switchScheduleWeek();
         } else if (itemId == R.id.schoolwebsitemenu) {
             String schoolWebsite = PreferenceManager.getDefaultSharedPreferences(this)
                     .getString(SettingsActivity.KEY_SCHOOL_WEBSITE_SETTING, com.ulan.timetable.utils.SibsuTimetableClient.TIMETABLE_URL);
